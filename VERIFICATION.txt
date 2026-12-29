@@ -1,0 +1,25 @@
+Local reproduction: sh verify.sh
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (prebuilt LEAN_PATH)
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Atlas.account' depends on axioms: [propext, Quot.sound]
+'Atlas.scan_drop' depends on axioms: [propext, Quot.sound]
+'Atlas.block_drop' depends on axioms: [propext, Quot.sound]
+'Atlas.stable_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.internal_quiet' depends on axioms: [propext, Quot.sound]
+'Atlas.no_extra_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.middle_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.active_two_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.branching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.unique_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.local_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+local sampled unit pairs 729
+dimension 1 rounds 6 cells 1459 new-node checks 1456
+local sampled unit pairs 1624
+dimension 2 rounds 4 cells 26569 new-node checks 26560
+local sampled unit pairs 882
+dimension 3 rounds 3 cells 166375 new-node checks 166348
+local sampled unit pairs 216
+dimension 4 rounds 2 cells 130321 new-node checks 130240
+local sampled unit pairs 3840
+dimension 5 rounds 1 cells 16807 new-node checks 16564
+exit=0

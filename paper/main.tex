@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathrm U}
+\newcommand{\D}{\mathrm D}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Exactly $d$ trees for constant stretch in Euclidean $d$-space}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\begin{center}{\bfseries Exactly $d$ trees for constant stretch in Euclidean $d$-space}\par\medskip Yuanhongde Wang\par Research preprint\end{center}
+\begin{abstract}
+Every finite subset of Euclidean $d$-space admits $d$ spanning trees
+of constant pairwise stretch, and no smaller number works uniformly.
+For the upper bound we divide cubical cells into $d$ forests. Symmetric
+trisection preserves each forest by edge subdivision and attachment.
+A weighted scan of the coordinates proves that one color brings both
+terminals to the same local star at a useful scale. For the lower bound
+we allow two independently placed copies of each point. A discontinuity
+of one tree then permits its deletion on a closed interface. We prove
+that some such interface loses at most one dimension using a
+Mazurkiewicz manifold theorem. The stretch is dimension-dependent;
+we do not optimize it.
+\end{abstract}
+
+\section{Question and conventions}
+Bikeev, Kupavskii and Turevskii~\cite{BKT} ask after Theorem 1
+(author version, p.~2) for the minimum size in dimension $d$ and
+suggest $d$ in \S5 (p.~10). Their plane theorem and the independent
+work of Le et al.~\cite{LMSZ} give two trees in the plane.
+The shifted-grid bound is $d+1$; the $(d+1)/2$ obstruction in
+\cite[\S5]{BKT} assumes a stronger neighborhood requirement.
+Our quantifiers are those of the ordinary cover.
+For comparison, the general-metric lower and upper bounds
+in~\cite{CHTX,PPT} trade stretch against the number of points.
+They do not give the dimension threshold here: the lower-bound
+space must live in fixed Euclidean dimension, and the positive
+stretch bound must be independent of cardinality.
+
+\begin{theorem}\label{main}
+For each integer $d\ge1$, the least positive integer $k$ for which
+there exists $C<\infty$ such that every nonempty finite
+$P\subset\R^d$ admits $k$ trees on $P$ satisfying
+\[
+ \forall x,y\in P\qquad
+ \min_{1\le i\le k} d_{T_i}(x,y)\le C\|x-y\|_2
+\]
+is $d$. Edge lengths are Euclidean. Even allowing dominating
+tree metrics with extra vertices cannot reduce this number.
+\end{theorem}
+
+Trees can repeat. The index may depend on both terminals. There
+is no common home tree requirement and no restriction to adjacent
+grid points. We first construct trees with extra vertices, then
+remove them. For the converse, the main issue is that even though
+a tree must tear a high-dimensional space, a tear need not give a
+subset on which \emph{all} pairs are torn. We will use cross pairs
+instead.
+
+\section{The cubical forests}
+Work in $[0,1]^d$ after translation and uniform scaling. A cell of
+a rectangular grid is a product of singleton grid vertices and
+closed elementary intervals. Its bit vector records the intervals
+by ones. Identify the cell with its center for drawing edges.
+Give cells types $\U,\D$, with $\U$ closed under faces, vertices
+$\U$, and full cells $\D$. Give a cell $F$ color
+\[
+                   c(F)=\dim F+{\bf1}_{F\text{ is }\U}.
+\]
+Join comparable distinct cells of equal color. These edges necessarily
+go from a $\U$ facet to a $\D$ coface of one dimension higher.
+Use straight edge lengths. Every full flag from a vertex to a full
+cell contains all $d$ colors: dimensions increase by one and the
+type switches exactly once.
+
+\paragraph{Initialization.} Start in dimension zero with one $\U$
+point. To add an axis, keep the types on the bottom, put $\U$
+everywhere on the top, and put $\D$ on every product with the
+whole new interval. This respects the requirements in positive
+dimension. For each old cell $G$, its top copy joins its extrusion,
+which may in turn join the bottom copy if that copy is $\U$.
+There are no other new equal-color edges. Thus each color graph
+is a forest. Join different components of each initial forest by
+arbitrary tree edges, retained separately from the incidence rule.
+
+\paragraph{Refinement.}
+One round trisects the axes successively in the order $1,\ldots,d$.
+A level is the grid after an integer number $t$ of rounds, with
+mesh $s_t=3^{-t}$. In one axis operation keep the types at old
+vertices and on the middle thirds of old intervals. On each new
+vertex layer put only $\U$, and on each outer third put only $\D$,
+regardless of the other factors. This preserves the face condition:
+a middle third has new endpoint layers and an old vertex has outer
+thirds as neighboring intervals. In other directions the condition
+is inherited or constant. Old centers stay at precisely the same
+positions.
+
+\begin{lemma}\label{split}
+Each operation retains each tree up to subdivision and attachment
+of pendant paths. A new node can be projected to an old node of
+its color along the split axis at distance at most one third of the
+old mesh on that axis. The path realizing this projection is
+straight and remains so under all further operations.
+\end{lemma}
+\begin{proof}
+Fix a transverse cell $G$ of dimension $g$. On each half of an
+old interval the centers in order from the endpoint to the middle
+are
+\[
+  V,\quad \text{outer third }(\D),\quad
+       \text{new vertex }(\U),\quad I .
+\]
+Here $V$ denotes the old endpoint layer over $G$, and $I$ the
+inherited interval over $G$. The two inner entries have color
+$g+1$, and neither has a same-color transverse neighbor. They
+join each other. They join $V$ exactly when $V$ is $\U$, and
+$I$ exactly when $I$ is $\D$, respectively. At least one holds
+by the face property. With both joins this replaces an old edge by
+three collinear edges; otherwise a path of length two in edges
+hangs from one old node. All old transverse edges persist and
+there are no further changes. Each little edge has length one
+sixth of the old mesh. Project onto either available end, fixing
+inherited nodes. Future replacements preserve the entire old
+segment with its length.
+\end{proof}
+
+\section{Which color works?}
+Choose a final level $N$. For each point and each color pick a cell
+of that color on an arbitrary flag in a containing final cube.
+Project this node back through the operations of Lemma~\ref{split},
+making any allowed choices. Write $z_t$ for the resulting center
+at level $t$. With terminal $y$ we have in each coordinate
+\[
+ |(z_t)_i-y_i|\le s_N+\sum_{j=t}^{N-1}s_j/3
+ \le s_t/2+s_N .
+\]
+The tree path used has length at most $d s_t/2$ from the final node.
+In speaking of its length we measure the path in the final tree,
+not just a displacement of endpoints.
+
+Fix $x,y$ with $\|x-y\|_\infty\le r$; we apply the discussion to
+both terminals using $x$ as reference. Use levels only where
+$r+s_N\le s_t/100$. Thus each projected coordinate lies within
+$0.51s_t$ of $x_i$. Classify coordinate $i$ at level $t$ as
+$H$ if $x_i$ is within $0.1s_t$ of an interval midpoint,
+$L$ if within $0.1s_t$ of a vertex, and active otherwise.
+This classification concerns $x$, not the projected node.
+
+\begin{lemma}\label{force}
+In the backwards round from $t+1$ to $t$ the following rules hold.
+\begin{enumerate}
+\item On an $H$ axis a one stays one; a zero requires type $\U$
+immediately before its operation. On an $L$ axis a zero stays
+zero; a one requires type $\D$ immediately before its operation.
+\item At an active level $t$ the axis cannot be inherited in
+both rounds from $t+2$ to $t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In units of $s_t$ the fine coordinate is within $0.17$ of $x_i$,
+also immediately before its axis is processed, since other operations
+do not move it. Near a midpoint this puts it strictly less than
+$1/3$ from the midpoint. Thus the only possible fine interval is
+the middle third, and a fine vertex must be new. Near a vertex the
+only fine vertex is the old one, and a fine interval must be outer.
+Two inheritances would give a level-$t$ center coordinate within
+$0.51/9<0.1$ of $x_i$, impossible for an active axis.
+\end{proof}
+
+\subsection{The backwards scan}
+Encode type by $a=0$ for $\U$ and $a=1$ for $\D$. In a fixed
+color $c$, the number of ones is $c-1+a$. Only the scanned bit
+can change, so its change equals the change of $a$.
+
+\begin{lemma}[Scan potential]\label{potential}
+Scan $d$ bits once in any fixed order, starting and ending with
+$a=0$. If $v_j,w_j$ are the initial and final bits in scan order
+and $a_j$ the type after step $j$, then
+\[
+ \sum_{j=1}^d j w_j+\sum_{j=1}^{d-1}a_j
+       =\sum_{j=1}^d j v_j .
+\]
+Consequently in $d^2+1$ consecutive blocks of such scans with
+the same order, some entire block has constant bits and type zero.
+\end{lemma}
+\begin{proof}
+Sum $j(w_j-v_j)=j(a_j-a_{j-1})$. Every scan with a nonzero
+intermediate type decreases the integer potential by at least one.
+It starts at most $d^2$ and is nonnegative. A scan with all types
+zero changes no bit.
+\end{proof}
+
+\begin{lemma}[Local star]\label{star}
+Suppose that throughout an interval of consecutive usable levels,
+a set $H$ of $h$ axes stays $H$, a disjoint set $L$ stays $L$,
+and each remaining axis is active at least once in every $B$
+consecutive levels. Suppose there are at least
+$(d^2+4)(B+6)$ levels, $B\ge1$, and throughout it
+$r+s_N\le 3^{-B}s_t/100$. At some level $b$ in this interval
+there is a color $c$ such that the two projected nodes in color $c$
+are each equal or adjacent to the same color-$c$ cell.
+\end{lemma}
+\begin{proof}
+Let $l$ be the first (coarsest) level. At each level form $F_t$
+by taking the centered interval on the $H$ axes (the interval
+whose midpoint is near $x_i$) and the nearest vertex on all other
+axes, resolving ties arbitrarily. If there is a remaining axis,
+we can choose $l\le b\le l+B+1$ with $F_b$ of type $\U$.
+Indeed take an active time $t$ of that axis among the first $B$
+levels. Its nearest vertices at $t+1,t+2$ cannot both be inherited:
+an inherited nearest vertex is also the unique nearest vertex on
+the preceding grid, and $s_{t+2}/2<0.1s_t$. In the round producing
+a new nearest vertex the $H$ intervals are middle thirds (consecutive
+$H$ midpoints coincide), and all other factors are inherited
+vertices or new vertices. The last non-inherited operation therefore
+gives $\U$. With no remaining axes take $b=l$.
+
+First suppose $F_b$ is $\U$. Use $c=h+1$. We claim that every
+$H$ bit at level $b$ is one, for either projection. Otherwise
+fix a missing axis $i$. By Lemma~\ref{force} it is missing at
+all finer levels in the interval, and the type is zero on
+both sides of each of its operations. Cut the backwards sequence
+immediately after these operations. Between consecutive cuts we
+have one full scan in a fixed cyclic order ending with $i$.
+There are at least $(d^2+1)(B+4)$ such scans using rounds with
+coarse level at least $b$: if there are $m$ levels in the window
+there are $m-(b-l)-2$ scans. Group that many scans into $d^2+1$
+blocks of $B+4$. By Lemma~\ref{potential} a whole block is constant
+with type $\U$. It contains at least $B+2$ complete ordinary rounds.
+
+There are then exactly $h$ ones. Since $i$ is missing, one of
+these ones lies outside $H$. It cannot be on $L$ by the forced
+type rule. On a remaining axis, an interval under type $\U$
+must be inherited, since outer thirds have type $\D$. But in
+the complete rounds we can choose an active coarse time among
+the first $B$ in increasing order and still have the next round.
+This contradicts Lemma~\ref{force}(2). This proves the claim.
+
+At level $b$, the cell thus has interval set $H$ or $H$ plus one
+axis. Its $H$ intervals are the specified ones. On any remaining axis the distance at $b$ from $x_i$ to the nearest
+midpoint is at least $0.1\,3^{-B}s_b$: the same midpoint persists
+through the next $B$ levels and one of them is active. This is
+also a valid lower bound on $L$. Since the coordinate error is
+at most $s_b/2+r+s_N$, only the nearest vertex is possible on
+these axes. Any extra interval must contain that vertex as an
+endpoint (a nonincident interval center is at least $s_b$ from
+$x_i$). Thus the projected cell is $F_b$ or a coface differing
+in just one dimension, necessarily joined to $F_b$.
+
+Finally, if $F_b$ is $\D$, there are no remaining axes. Use
+$c=h$. Complement all bits and the type bit. The new number of
+ones is $d-h$ plus the new type bit. Now $L$ plays the role of
+the required ones and $H$ the required zeros. The identical
+scan argument forces all $L$ bits to be zero in the original
+notation. The cell is therefore $F_b$ or has one $H$ interval
+replaced by an endpoint: the $0.51s_b$ bound permits no other
+vertex there. This proves the assertion in both cases.
+\end{proof}
+
+\subsection{Finding the window and bounding stretch}
+Define
+\[
+ M_0=7(d^2+4),\qquad M_{j+1}=(d^2+4)(M_j+6),\qquad M=M_d .
+\]
+In any $M$ consecutive levels we can find a window of the required
+length with $B\le M$. Start with $d$ unfrozen axes. With $j>0$
+unfrozen axes and $M_j$ levels, if an unfrozen axis has a run
+of $M_{j-1}$ levels without activity, restrict to it and freeze
+the axis. It cannot switch between $H$ and $L$ on such a run:
+in fine units the old center is of the same kind and the distance
+to it is at most $0.3$, whereas the opposite kind would require
+at least $0.4$. Otherwise take $B=M_{j-1}$ and stop. With no
+axes left take $B=1$. This is why the small error margin in
+Lemma~\ref{star} can be fixed in advance.
+
+For at least two terminals choose $N$ with $s_N$ no larger than
+their minimum pairwise infinity distance. Attach each terminal
+as a distinct leaf in each final tree to its chosen node by an
+edge of length $\sqrt d\,s_N$. This dominates the displacement,
+so all terminal distances dominate the Euclidean metric. For a
+distinct pair put $r=\|x-y\|_\infty$ and $\eta=3^{-M}/100$.
+Let $T$ be the last nonnegative level satisfying $2r\le\eta s_T$,
+if one exists. Necessarily $T<N$. If $T\ge M-1$, use the last
+$M$ levels through $T$. Lemma~\ref{star} applies, and since
+$s_T<6r/\eta$ we have $s_b<6\cdot 3^M r/\eta$. In the chosen tree
+the two paths to level $b$ cost at most $d s_b$ together and the
+two star edges cost at most $s_b$. Subdivision has not increased
+these lengths. If there are too few levels, $2r>\eta 3^{-(M-1)}$;
+routing through level zero costs at most $d+3^d\sqrt d$ before
+the two leaf edges, since there are $3^d$ initial cells.
+Thus a convenient common stretch bound before removing extra
+vertices is
+\[
+ K_d=2\sqrt d+(d+1+3^d\sqrt d)\,6\cdot3^M/\eta .
+\]
+The one-point case needs no construction.
+
+Gupta's tree Steiner removal theorem~\cite{Gupta} gives a tree on
+the terminals of each tree, dominating its terminal distances
+with stretch at most eight. Replacing each resulting edge weight
+by the Euclidean distance of its ends can only decrease lengths
+and still dominates by the triangle inequality. This proves the
+upper bound with $C=8K_d$.
+
+\paragraph{Deterministic construction and complexity.}
+On a real RAM with exact arithmetic, comparison and square root,
+choose $N$ minimal after scaling to maximum bounding-box side one.
+Write $\Delta$ for maximum over minimum nonzero infinity distance.
+Then $N=O(1+\log\Delta)$. No grid enumeration or search over trees
+is necessary. Here are implementation details, including how to
+avoid an exponential dependence on $N$.
+
+Mark the chosen final nodes. Process axis operations backwards.
+For an inherited mark, mark the corresponding old node. For a
+new mark, record its chain from Lemma~\ref{split} and mark
+\emph{all} available old ends (one or two), merging duplicate
+marks. The displacement estimate applies separately to every
+backwards branch, since either end satisfies the one-third bound.
+At any stage, even within a round, the marked centers originating
+from one terminal are within twice the current mesh per axis of
+that terminal. Center coordinates are spaced by half the mesh,
+so only $O_d(1)$ distinct marks per terminal survive at that stage.
+
+Now start with the connected initial trees and replay forwards.
+A recorded pendant chain attaches by its one end. When both ends
+were marked, their old incidence edge is present: the maintained
+subtree is connected and contains both ends, and in a tree their
+unique path is this edge. Replace it by the recorded chain.
+Unrecorded subdivisions can stay as single edges of unchanged
+length. More formally, at each stage we represent a connected
+subtree of the full tree containing the current marks as explicit
+nodes, suppressing only unneeded degree-two subdivision nodes.
+Any required old edge has both ends explicit by the backwards
+pass. Unrecorded pendant paths can be omitted. This inductively
+gives exactly the required terminal distances.
+
+For fixed $d$ there are $O_d(n(N+1))$ records. With indexed
+ternary digits, the type of any queried cell can be found by
+tracing its factors backwards until a non-inherited one occurs
+or initialization is reached. Even allowing $O_d((N+1)^2)$
+operations per query for digit handling, and linear scans of the
+records for every lookup, a conservative bound including pairwise
+normalization, replay and linear-time tree reduction~\cite{Gupta}
+is $O_d(n^2(N+1)^3)$ operations and $O_d(n(N+1)^2)$ words.
+Coordinates can be located by repeated interval comparisons.
+The output consists of terminal pairs; lengths are understood
+from their endpoints. There is no randomization, and no bound
+on spread is assumed. These are real-operation bounds, not
+floating-point accuracy or strongly polynomial guarantees.
+
+\section{A dimension obstruction for ordinary covers}
+A tree distance satisfies the four-point inequality
+\[
+ D(a,b)+D(c,e)\le
+ \max\{D(a,c)+D(b,e),D(a,e)+D(b,c)\}.
+\]
+Indeed on the subtree spanned by the four labels, singleton cuts
+contribute equally to the three sums, and all two-against-two
+cuts induce the same split. We also use extended pseudometrics
+with values in $[0,\infty]$, allowing distance zero between copies,
+and imposing this same inequality. These conditions are closed
+under pointwise limits since addition of nonnegative extended
+numbers is continuous.
+
+Say a compact metric space $(X,\rho)$ has property $P_k(C)$ if
+on every finite $S\subset X$, on the labeled set $S\times\{A,B\}$,
+there exist $k$ extended four-point pseudometrics $D_j$ such that
+\begin{align*}
+ D_j(x_\alpha,y_\beta)&\ge \rho(x,y) &&\text{for all labels and all }j,\\
+ \min_j D_j(x_A,y_B)&\le C\rho(x,y) &&\text{for all ordered }x,y\in S.
+\end{align*}
+The second line includes $x=y$; for $k=0$ the minimum is infinite.
+An ordinary uniform tree cover implies this property by duplicating
+each label at its original location. It passes to subsets. On a
+countable dense set we may choose simultaneous distances by
+diagonal subsequences over growing finite prefixes, using compactness
+of $[0,\infty]$ and finiteness of $k$.
+
+We use covering dimension. The dimension theorem of Karassev,
+Krupski, Todorov and Valov~\cite[Definition 1.1 and Theorem 2.6]{KKTV},
+specialized to ordinary dimension, gives in any compact metric
+space of finite dimension $m\ge2$ a closed $m$-dimensional subspace
+$Z$ with the following property: for any two disjoint closed
+subsets of $Z$ with nonempty relative interiors and any
+$F_\sigma$ set of dimension at most $m-2$, a compact connected
+set avoiding that exceptional set meets both closed sets.
+We also use the countable closed sum theorem for covering dimension
+in metric spaces and $\dim[0,1]^d=d$~\cite{Eng}.
+
+\begin{lemma}[Separated traces]\label{traces}
+Let $Q$ be a countable dense subset of a compact metric space $Z$.
+Give the two copies of $Q$ any extended pseudometric $D$.
+There is a countable family of pairs $S,T\subset Q$ with
+$\inf D(S_A,T_B)>0$ such that outside
+\[
+                E=\bigcup_{S,T}\overline S\cap\overline T
+\]
+the $D$-diameter of both copies together in a shrinking neighborhood
+tends to zero. Closures here are in $Z$.
+\end{lemma}
+\begin{proof}
+Use the bounded pseudometric $u=\min(D,1)$; this does not change
+vanishing oscillation or positive separation. For every labeled
+anchor $p$ and rationals $0<r<s<1$, include the pair defined by
+$u(q_A,p)<r$ and $u(q_B,p)>s$, and also the reversed inequalities
+($A$ far, $B$ near). These pairs are separated by $s-r$.
+
+For each rational $0<\epsilon<1$ let $W$ be the set of points
+at which \emph{no} neighborhood has its $A$ samples covered by
+finitely many open $u$-balls of radius $\epsilon$ with labeled
+centers. For each member of a countable base meeting $W$, in
+sequence select two $A$ samples in it, each at distance at least
+$\epsilon$ from all earlier selections including its mate when
+chosen second. This is possible by the defining condition.
+Write $S_0,S_1$ for the two lists of underlying points.
+Both closures contain $W$. Pair each $S_i$ with
+$T_i=\{q:u(q_B,(S_i)_A)\ge\epsilon/3\}$, using distance to a set.
+These two $T_i$ cover $Q$ by separation, so their closures cover
+$Z$. Hence the two trace intersections cover $W$. Empty lists
+can be omitted.
+
+Outside all these intersections suppose that arbitrarily near
+$z$ there are cross pairs at $u$-distance at least $\delta>0$.
+Choose $\epsilon<\delta/5$. Some neighborhood admits the finite
+cover of its $A$ samples just described. Along a sequence of
+such pairs approaching $z$, one anchor serves infinitely often,
+putting the $A$ sample within $\epsilon$ and the $B$ sample at
+least $\delta-\epsilon$ away. Intermediate rational thresholds
+give one of the first intersections, a contradiction. Vanishing
+cross oscillation implies vanishing total oscillation by inserting
+any opposite-side sample in the same neighborhood.
+\end{proof}
+
+\begin{lemma}[A cut in a four-point space]\label{gate}
+Let an extended four-point metric $D$ on a subspace $G\subset Z$
+be continuous there as a map of pairs into $[0,\infty]$, with
+the topology on $G$ inherited from $Z$. Given distinct $p,q\in G$,
+there are relative neighborhoods of $p,q$ that no connected
+subset of $G$ can meet simultaneously after deleting at most
+one point.
+\end{lemma}
+\begin{proof}
+The finite-distance class of $p$ is open and closed: every point
+has a neighborhood at finite distance from itself. If $q$ is
+outside this class we are done. Inside it put
+$B(x,y)=D(p,x)+D(p,y)-D(x,y)$ and $0<t<D(p,q)$.
+The four-point inequality rearranges to
+$B(x,z)\ge\min(B(x,y),B(y,z))$.
+The closed side $B(x,q)\ge 2t$ contains $q$ in its interior and
+excludes $p$. There $D(p,x)\ge t$ by triangle inequality. If
+$D(p,x)>t$, then $D(x,y)<D(p,x)-t$ gives $B(y,x)>2t$ and puts
+$y$ on the same side. At most one point on the side can have
+$D(p,x)=t$, since two such points have mutual product at least
+$2t$ and hence distance zero. Removing that point makes the
+side open as well as closed.
+\end{proof}
+
+\begin{proposition}\label{lower}
+If a compact metric space of finite dimension $m\ge1$ has
+$P_k(C)$ for finite $C\ge1$, then $k\ge m$.
+\end{proposition}
+\begin{proof}
+Induct on $k$ simultaneously for all finite positive dimensions. The case $k=0$ is impossible even on a singleton. For $k>0$ the case $m=1$ is immediate.
+For $m\ge2$ choose the subspace $Z$ above, a countable dense
+$Q\subset Z$, and simultaneous distances on its two copies.
+Apply Lemma~\ref{traces} to $D_1$.
+
+Some separated trace intersection must have dimension at least
+$m-1$. Indeed, otherwise $E$ has dimension at most $m-2$ by the
+countable closed sum theorem. On $G=Z\setminus E$ extend $D_1$
+by limits of labeled samples approaching each point. To see
+well-definedness, use $\min(D_1,1)$ to obtain Cauchy samples at
+each end. The untruncated distances between ends are either
+eventually infinite or eventually finite and Cauchy, by the
+triangle inequality and vanishing oscillation. Interleaving
+gives independence. The same neighborhood diameter bounds give
+continuity at the diagonal, hence continuity of the extended
+distance everywhere by the triangle inequality. Four-point
+inequalities persist, and domination of $\rho$ gives separation.
+
+There are two distinct points of $G$ (otherwise adding a singleton
+to $E$ covers $Z$ without raising its dimension to $m$).
+Take the neighborhoods in Lemma~\ref{gate}. Choose disjoint
+closed neighborhoods in $Z$ of those points with traces inside
+the specified neighborhoods, avoiding the possible deleted point.
+The union of $E$ and that point is still an $F_\sigma$ of
+dimension at most $m-2$. The defining property of $Z$ now gives
+a continuum forbidden by Lemma~\ref{gate}.
+
+Let $Y=\overline S\cap\overline T$ be such a large intersection,
+with separation $\delta>0$ for $D_1$ across $S_A,T_B$.
+By a finite closed ball cover and the closed sum theorem, a
+compact piece $Y'\subset Y$ of diameter less than $\delta/(2C)$
+has dimension at least $m-1$. For any finite subset of $Y'$,
+approximate each point independently from $S$ on side $A$ and
+from $T$ on side $B$. All cross distances in the base are
+eventually less than $\delta/C$, so the first pseudometric
+cannot witness any cross upper bound. Pass to a common convergent
+subsequence of the remaining distance matrices. This proves
+$P_{k-1}(C)$ on $Y'$, including the diagonal cross constraints.
+By induction $k-1\ge\dim Y'\ge m-1$.
+\end{proof}
+
+Apply Proposition~\ref{lower} to the closed unit cube. If fewer
+than $d$ trees worked uniformly for finite Euclidean sets, this
+cube would have the forbidden property. Together with the construction
+this proves Theorem~\ref{main}.
+
+\section{Checks, limitations and reproducibility}
+Three tempting simplifications would leave gaps.
+First, choosing a good color separately at each scale does not
+supply a terminal in each tree. We fixed the terminal flags
+\emph{before} examining pairs and proved the projection claim
+for every choice. Second, activity somewhere in a block does not
+preclude an almost exact midpoint at its start. The factor
+$3^{-B}$ in the local star argument controls precisely this
+ambiguity. Third, oscillating samples can escape every finite
+set of anchors. The two separated lists in Lemma~\ref{traces}
+are needed even though only countably many samples are used.
+The lower bound is qualitative; it gives no optimized growth rate
+for distortion on finite grids. Neither bounded degree nor optimal
+stretch for a fixed dimension is asserted.
+
+The accompanying \textnormal{Key.lean} checks the scan accounting
+identity, potential descent and existence of an equal-potential
+block. It also checks internal constancy, the exclusion of extra
+ones given the forced observations, two geometric inequalities,
+and the four-point product, unique gate and local side arguments. The forest construction, scale and
+geometry arguments, topology, limits, Steiner removal and the
+main theorem as a whole are paper proofs, not a kernel-checked
+end-to-end result. Run \textnormal{sh verify.sh} in the supplied
+environment; the log records versions and axiom reports.
+The independent \textnormal{stress.py} reconstructs incidence graphs
+from all cells in several small grids, testing acyclicity, type
+closure, path replacement and local projections. A separate
+regression within that script tests sampled unit pairs with a
+fixed flag choice. Neither test proves the general bounds.
+
+\begin{thebibliography}{9}
+\bibitem{BKT}
+A. Bikeev, A. Kupavskii and M. Turevskii,
+\href{https://doi.org/10.1137/1.9781611978971.125}{Tree covers of size 2 for the Euclidean plane},
+SODA 2026, 3459--3471.
+\href{https://arxiv.org/abs/2508.16875}{Author version}, pp.~2, 10--11.
+\bibitem{LMSZ}
+H. Le, L. Milenkovi\'c, S. Solomon and T. Zhang,
+\href{https://doi.org/10.1137/1.9781611978971.126}{Covering the Euclidean plane by a pair of trees},
+SODA 2026.
+\bibitem{Gupta}
+A. Gupta, \href{https://static.aminer.org/pdf/PDF/000/610/679/steiner_points_in_tree_metrics_don_t_really_help.pdf}{Steiner points in tree metrics don't (really) help},
+SODA 2001.
+\bibitem{KKTV}
+A. Karassev, P. Krupski, V. Todorov and V. Valov,
+\href{https://arxiv.org/abs/0807.3756}{Generalized Cantor manifolds and homogeneity},
+arXiv:0807.3756, Definition 1.1 and Theorem 2.6.
+\bibitem{Eng}
+R. Engelking, \emph{Theory of Dimensions, Finite and Infinite},
+Heldermann, 1995.
+\bibitem{CHTX}
+Y. Chen, S. Huang, Z. Tan and H. Xu,
+\href{https://arxiv.org/abs/2607.27264}{arXiv:2607.27264},
+preprint on tree-cover lower bounds, 2026.
+\bibitem{PPT}
+A. Petruschka, N. Petruschka and E. Tzalik,
+\href{https://arxiv.org/abs/2611.36129}{Almost tight bounds for tree covers},
+arXiv:2611.36129, 2026.
+\end{thebibliography}
+\end{document}

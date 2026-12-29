@@ -1,0 +1,28 @@
+{
+  "title": "Exactly d trees for constant stretch in Euclidean d-space",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0 with local Mathlib, one file, 11 standard-axiom reports. Checks scan accounting and descent, quiet windows under stated observations, two scalar margins, and four-point gate inequalities. The construction, scale selection, topology, limiting argument and terminal reduction are on paper. Independent finite grid regression and cached TeX compilation passed.",
+  "problemSources": [
+    {
+      "label": "SODA 2026 · Bikeev–Kupavskii–Turevskii, pp. 3459–3471",
+      "url": "https://doi.org/10.1137/1.9781611978971.125"
+    },
+    {
+      "label": "Author version, unnumbered question following Theorem 1, p. 2",
+      "url": "https://arxiv.org/pdf/2508.16875#page=2"
+    },
+    {
+      "label": "Author version, §5, p. 10",
+      "url": "https://arxiv.org/pdf/2508.16875#page=10"
+    }
+  ],
+  "scope": "[Bikeev–Kupavskii–Turevskii, SODA 2026, §5](https://arxiv.org/pdf/2508.16875#page=10). A paper proof of the exact minimum d for ordinary constant-stretch covers of finite Euclidean sets. Lean checks selected scan and four-point lemmas, not the end-to-end theorem."
+}
