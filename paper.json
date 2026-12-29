@@ -24,5 +24,7 @@
       "url": "https://arxiv.org/pdf/2508.16875#page=10"
     }
   ],
-  "scope": "[Bikeev–Kupavskii–Turevskii, SODA 2026, §5](https://arxiv.org/pdf/2508.16875#page=10). A paper proof of the exact minimum d for ordinary constant-stretch covers of finite Euclidean sets. Lean checks selected scan and four-point lemmas, not the end-to-end theorem."
+  "scope": "[Bikeev–Kupavskii–Turevskii, SODA 2026, §5](https://arxiv.org/pdf/2508.16875#page=10). A paper proof of the exact minimum d for ordinary constant-stretch covers of finite Euclidean sets. Lean checks selected scan and four-point lemmas, not the end-to-end theorem.",
+  "doi": "10.5281/zenodo.25736617",
+  "zenodoDoi": "10.5281/zenodo.25736617"
 }

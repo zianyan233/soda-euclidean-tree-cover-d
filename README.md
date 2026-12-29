@@ -1,5 +1,7 @@
 # Exactly d trees for constant stretch in Euclidean d-space
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25736617)
+
 **Independent preprint · 29 December 2026** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Bikeev–Kupavskii–Turevskii, SODA 2026, §5](https://arxiv.org/pdf/2508.16875#page=10). A paper proof of the exact minimum d for ordinary constant-stretch covers of finite Euclidean sets. Lean checks selected scan and four-point lemmas, not the end-to-end theorem.
